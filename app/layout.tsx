@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -27,6 +28,18 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={`${inter.className} bg-dark text-light min-h-screen relative`}>
+                <Script
+                    src="https://www.googletagmanager.com/gtag/js?id=G-9HNF7KSW1E"
+                    strategy="afterInteractive"
+                />
+                <Script id="google-analytics" strategy="afterInteractive">
+                    {`
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('js', new Date());
+                        gtag('config', 'G-9HNF7KSW1E');
+                    `}
+                </Script>
                 <BackgroundEffects />
                 <Navbar />
                 <main className="relative z-10">
