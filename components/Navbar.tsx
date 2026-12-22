@@ -1,140 +1,93 @@
 "use client";
 
-import Link from "next/link";
-import React, { useState } from "react";
-import { Github, Linkedin, Menu, X } from "lucide-react";
-import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import Link from 'next/link'
+import React, { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { SITE } from '@/lib/siteData'
 
-const CustomLink = ({ href, title }: { href: string; title: string }) => {
-    const pathname = usePathname();
-    const isActive = pathname === href;
+const NAV_ITEMS = [
+    { href: '/', label: 'Home' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/designs', label: 'Designs' },
+    { href: '/publications', label: 'Publications' },
+    { href: '/articles', label: 'Articles' },
+    { href: '/about', label: 'About' },
+]
 
-    return (
-        <Link 
-            href={href} 
-            className={`relative text-sm font-medium tracking-wide uppercase transition-colors ${
-                isActive ? 'text-primary' : 'text-secondary hover:text-light'
-            }`}
-        >
-            {title}
-            {isActive && (
-                <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-accent"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-            )}
-        </Link>
-    );
-};
+function isRouteActive(pathname: string, href: string): boolean {
+    const clean = pathname.replace(/\/+$/, '') || '/'
+    if (href === '/') return clean === '/'
+    return clean === href || clean.startsWith(`${href}/`)
+}
 
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false)
+    const pathname = usePathname() || '/'
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 border-b border-gray-200 dark:border-gray-800 bg-light/80 dark:bg-dark/80 backdrop-blur-md">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex items-center justify-between">
-                {/* Logo */}
-                <Link href="/" className="flex items-center gap-3 group">
-                    <div className="w-10 h-10 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-700 group-hover:border-primary dark:group-hover:border-primary transition-all">
-                        <img
-                            src={`${process.env.NODE_ENV === 'production' ? '/Portfolio' : ''}/images/logo-photo.png`}
-                            alt="Logo"
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
-                    <span className="hidden sm:block font-bold text-lg text-dark dark:text-light">Prathmesh</span>
+        <header className="sticky top-0 z-40 nav-glass rule-b">
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+                <Link href="/" className="flex items-center gap-3 shrink-0" onClick={() => setIsOpen(false)}>
+                    <span className="w-2 h-2 bg-[var(--foreground)] inline-block" />
+                    <span className="f-display font-bold text-sm sm:text-base tracking-tight text-[var(--foreground)]">
+                        {SITE.shortName}
+                    </span>
                 </Link>
 
-                {/* Desktop Navigation */}
-                <nav className="hidden md:flex items-center gap-8">
-                    <CustomLink href="/" title="Home" />
-                    <CustomLink href="/about" title="About" />
-                    <CustomLink href="/projects" title="Projects" />
-                    <CustomLink href="/designs" title="Designs" />
-                    <CustomLink href="/publications" title="Publications" />
-                    <CustomLink href="/articles" title="Articles" />
+                <nav className="hidden md:flex items-center gap-6 f-mono text-xs uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                    {NAV_ITEMS.map((item) => {
+                        const active = isRouteActive(pathname, item.href)
+                        return (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                className={`nav-link hover:text-[var(--foreground)] ${active ? 'is-active' : ''}`}
+                            >
+                                {item.label}
+                            </Link>
+                        )
+                    })}
                 </nav>
 
-                {/* Social Links */}
-                <div className="hidden md:flex items-center gap-4">
-                    <motion.a
-                        href="https://github.com/prathameshbarapatre5"
+                <div className="flex items-center gap-3 shrink-0">
+                    <a
+                        href={SITE.resumeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        whileHover={{ scale: 1.1, y: -2 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="text-dark dark:text-light hover:text-primary dark:hover:text-primaryDark transition-colors"
+                        className="f-mono text-xs uppercase font-semibold border-b border-[var(--foreground)] pb-0.5 text-[var(--foreground)] hover:opacity-70 transition-opacity"
                     >
-                        <Github size={20} />
-                    </motion.a>
-                    <motion.a
-                        href="https://www.linkedin.com/in/prathmesh-barapatre/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        whileHover={{ scale: 1.1, y: -2 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="text-dark dark:text-light hover:text-primary dark:hover:text-primaryDark transition-colors"
+                        Resume ↗
+                    </a>
+                    <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="md:hidden p-1.5 rule text-[var(--foreground)]"
+                        aria-label="Toggle menu"
                     >
-                        <Linkedin size={20} />
-                    </motion.a>
+                        {isOpen ? <X size={18} /> : <Menu size={18} />}
+                    </button>
                 </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                    aria-label="Toggle menu"
-                >
-                    {isOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
             </div>
 
-            {/* Mobile Navigation */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-light dark:bg-dark"
-                    >
-                        <nav className="flex flex-col items-center py-6 gap-2">
-                            <Link href="/" onClick={() => setIsOpen(false)} className="text-lg font-medium my-3">Home</Link>
-                            <Link href="/about" onClick={() => setIsOpen(false)} className="text-lg font-medium my-3">About</Link>
-                            <Link href="/projects" onClick={() => setIsOpen(false)} className="text-lg font-medium my-3">Projects</Link>
-                            <Link href="/designs" onClick={() => setIsOpen(false)} className="text-lg font-medium my-3">Designs</Link>
-                            <Link href="/publications" onClick={() => setIsOpen(false)} className="text-lg font-medium my-3">Publications</Link>
-                            <Link href="/articles" onClick={() => setIsOpen(false)} className="text-lg font-medium my-3">Articles</Link>
-
-                            <div className="flex items-center gap-6 mt-4 pt-4 border-t border-gray-200 dark:border-gray-800 w-full justify-center">
-                                <motion.a
-                                    href="https://github.com/prathameshbarapatre5"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    whileTap={{ scale: 0.95 }}
-                                    className="text-dark dark:text-light"
-                                >
-                                    <Github size={24} />
-                                </motion.a>
-                                <motion.a
-                                    href="https://www.linkedin.com/in/prathmesh-barapatre/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    whileTap={{ scale: 0.95 }}
-                                    className="text-dark dark:text-light"
-                                >
-                                    <Linkedin size={24} />
-                                </motion.a>
-                            </div>
-                        </nav>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {isOpen && (
+                <nav className="md:hidden rule-t bg-[var(--background)] px-5 py-4 flex flex-wrap gap-x-5 gap-y-3 f-mono text-xs uppercase">
+                    {NAV_ITEMS.map((item) => {
+                        const active = isRouteActive(pathname, item.href)
+                        return (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsOpen(false)}
+                                className={active ? 'text-[var(--foreground)] font-bold' : 'text-[var(--muted-foreground)]'}
+                            >
+                                {item.label}
+                            </Link>
+                        )
+                    })}
+                </nav>
+            )}
         </header>
-    );
-};
+    )
+}
 
-export default Navbar;
+export default Navbar

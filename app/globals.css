@@ -2,40 +2,154 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --background: #09090b;
+    --sidebar: #0e1014;
+    --card: #111318;
+    --border: #23262f;
+    --foreground: #f4f4f5;
+    --muted-foreground: #a1a1aa;
+    --primary: #38bdf8;
+    --primary-foreground: #09090b;
+    --link: #7dd3fc;
+    --success: #4ade80;
+    --warning: #fbbf24;
+}
+
 @layer base {
-    * {
-        @apply scroll-smooth;
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--background);
+        color: var(--foreground);
     }
 
     body {
-        @apply bg-dark text-light antialiased;
+        background-color: var(--background);
+        color: var(--foreground);
+        @apply antialiased;
     }
 }
 
-@layer utilities {
-    .glass {
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-    }
+.f-display {
+    font-family: var(--font-display), 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.035em;
+}
 
-    .glass-hover {
-        @apply hover:bg-white/5 hover:border-white/20 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)];
-    }
+.f-mono {
+    font-family: var(--font-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-    .text-gradient {
-        @apply bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent;
-    }
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
 
-    .neon-border {
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-    }
+.rule {
+    border: 1px solid var(--border);
+}
+
+.rule-t {
+    border-top: 1px solid var(--border);
+}
+
+.rule-b {
+    border-bottom: 1px solid var(--border);
+}
+
+.dot-grid {
+    background-image: radial-gradient(rgba(244, 244, 245, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.nav-glass {
+    background: rgba(9, 9, 11, 0.88);
+    backdrop-filter: blur(14px);
+}
+
+.nav-link {
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.16s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background: var(--foreground);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+.nav-link.is-active {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+.u-tab {
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.16s ease;
+}
+
+.u-tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background: var(--foreground);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+.u-tab.is-active {
+    color: var(--foreground);
+}
+
+.u-tab.is-active::after {
+    transform: scaleX(1);
+}
+
+.dispatch-card {
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dispatch-card:hover {
+    border-top-color: var(--foreground);
+    transform: translateY(-2px);
+}
+
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.pulse-dot {
+    animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 ::selection {
-    background: rgba(255, 255, 255, 0.2);
-    color: #000000;
+    background: rgba(56, 189, 248, 0.25);
+    color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -43,43 +157,14 @@
 }
 
 ::-webkit-scrollbar-track {
-    @apply bg-dark;
+    background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(244, 244, 245, 0.18);
     border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.3);
-}
-
-.bg-grid-pattern {
-    background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-}
-
-.animate-gradient-text {
-    background-size: 200% 200%;
-    animation: gradient 8s ease infinite;
-}
-
-/* Star sparkle effect */
-.star-sparkle {
-    position: relative;
-}
-
-.star-sparkle::before {
-    content: '✦';
-    position: absolute;
-    color: rgba(255, 255, 255, 0.3);
-    animation: twinkle 3s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 1; }
+    background: rgba(244, 244, 245, 0.3);
 }
