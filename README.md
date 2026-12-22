@@ -1,148 +1,97 @@
-# Portfolio - Clean Project Structure
+# Prathmesh Barapatre | Robotics Engineer Portfolio
 
-A minimalist monochrome portfolio for a Robotics Engineer specializing in space exploration.
-
-## 🚀 Quick Start
-
-```bash
-# Install dependencies
-npm install
-
-# Development
-npm run dev
-
-# Production build
-npm run build
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
-## 📁 Project Structure
-
-```
-Portfolio/
-├── .git/                    # Git repository
-├── .github/
-│   └── workflows/
-│       └── deploy.yml       # GitHub Pages deployment
-├── app/
-│   ├── about/
-│   │   └── page.tsx         # About page
-│   ├── articles/
-│   │   └── page.tsx         # Articles & Media page
-│   ├── projects/
-│   │   └── page.tsx         # Projects page
-│   ├── publications/
-│   │   └── page.tsx         # Publications page
-│   ├── globals.css          # Global styles
-│   ├── layout.tsx           # Root layout
-│   └── page.tsx             # Home page
-├── components/
-│   ├── BackgroundEffects.tsx # Animated background
-│   ├── Footer.tsx            # Footer component
-│   └── Navbar.tsx            # Navigation bar
-├── public/
-│   └── images/               # Image assets
-│       ├── logo-photo.png    # Logo for navbar
-│       ├── home-photo.jpg    # Home page photo
-│       └── about-photo.jpeg  # About page photo
-├── .gitignore               # Git ignore rules
-├── next.config.js           # Next.js configuration
-├── package.json             # Dependencies
-├── package-lock.json        # Locked dependencies
-├── postcss.config.js        # PostCSS config
-├── tailwind.config.ts       # Tailwind configuration
-├── tsconfig.json            # TypeScript config
-├── LICENSE                  # MIT License
-└── README.md                # This file
-```
-
-## 🎨 Design Theme
-
-**Monochrome Space Aesthetic**
-- Pure black background (#000000)
-- Pure white text and accents (#ffffff)
-- Glassmorphism effects
-- Subtle white glows
-- Minimalist, clean design
-
-## 📄 Pages
-
-### Home (`/`)
-- Two-column layout
-- Hero section with photo
-- Resume and contact buttons
-- Experience stats
-
-### About (`/about`)
-- Biography
-- Skills grid (6 categories)
-- Professional experience timeline
-- Education history
-
-### Projects (`/projects`)
-- Bento grid layout
-- 6 featured projects
-- GitHub links
-- Technology tags
-
-### Publications (`/publications`)
-- 6 conference papers
-- 2 YouTube talks
-- Stats overview
-- Collaboration CTA
-
-### Articles (`/articles`)
-- 3 Spotify podcast embeds
-- 4 CosmicWeb magazine editions
-- Stay Connected CTA
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 14
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Font**: Inter (Google Fonts)
-
-## 🌐 Deployment
-
-Automatically deploys to GitHub Pages via GitHub Actions when you push to `main` branch.
+A multi-page portfolio website for **Prathmesh Barapatre**, MS Robotics Engineering candidate at Northeastern University and ISU SSP '24 alumnus (Rice / NASA JSC). Built with a high-contrast dark aerospace design system using **Space Grotesk**, **Inter**, and **JetBrains Mono**.
 
 **Live URL**: `https://prathameshbarapatre5.github.io/Portfolio/`
 
-## 📦 Installation
+---
+
+## Quick Start
 
 ```bash
-# Clone repository
-git clone https://github.com/prathameshbarapatre5/Portfolio.git
-
-# Navigate to folder
-cd Portfolio
-
 # Install dependencies
 npm install
 
 # Run development server
 npm run dev
+
+# Build static export (outputs to ./out)
+npm run build
 ```
 
-## 🎯 Features
-
-- ✨ Monochrome black & white theme
-- ✨ Glassmorphism effects
-- ✨ Smooth animations
-- ✨ Fully responsive
-- ✨ SEO optimized
-- ✨ Fast static export
-- ✨ GitHub Pages ready
-
-## 📄 License
-
-MIT License - See LICENSE file for details
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-**Built with care by Prathmesh Barapatre**  
-Robotics Engineer | Space Enthusiast | NSS Mumbai President
+## Pages & Routes
+
+| Route | Description |
+| :--- | :--- |
+| `/` | Home page with headline, seamless ASCII human-hand & robotic-arm animation, key figures (`07` papers, `02` EV builds, `500+` mentored, `SSP '24`), top 3 featured projects, Tsiolkovsky quote, and route cards. |
+| `/projects` | Filterable archive of **8** robotics, autonomy, RL, computer vision, and embedded projects (`All`, `Autonomy`, `RL & Control`, `Perception`, `Hardware`). |
+| `/projects/[slug]` | Dedicated statically generated case-study pages for each project with system dataflow, problem/approach/validation breakdown, repository link, and previous/next navigation. |
+| `/designs` | CAD & Hardware Studio placeholder (`Coming Soon`). |
+| `/publications` | **7** conference papers (`IAC` / `SpaceOps` filter, expandable abstracts, one-click BibTeX copy) and 2 recorded talks. |
+| `/articles` | Press features & official profiles (NSS 30 Under 30, Northeastern University spotlight, NSS Space Ambassador, ISEC), video interviews, **3** NSS Mumbai podcast episodes, and **4** CosmicWeb Magazine editions. |
+| `/about` | Biography & stats, 6 technical expertise categories, professional journey (incl. DigitalReady Robotics Lab Manager internship & TEC TEAM Aditya EV builds), affiliations & certifications (ISEC, GWIW Nov 2024, LIGO-India, REC Foundation, Northeastern Mentorship), education, and honors & awards. |
+
+---
+
+## Project Structure
+
+```text
+Portfolio/
+├── .github/workflows/
+│   └── deploy.yml                  # GitHub Pages deployment
+├── app/
+│   ├── about/page.tsx              # Biography, skills, experience, education & honors
+│   ├── articles/page.tsx           # Press features, talks, podcasts & CosmicWeb
+│   ├── designs/page.tsx            # CAD Studio (Coming Soon)
+│   ├── projects/
+│   │   ├── page.tsx                # Filterable engineering projects archive
+│   │   └── [slug]/page.tsx         # Static case-study pages (SSG)
+│   ├── publications/page.tsx       # 7 papers (BibTeX copy) & recorded talks
+│   ├── globals.css                 # Theme CSS variables & typography utilities
+│   ├── layout.tsx                  # Google Fonts (Space Grotesk, Inter, JetBrains Mono)
+│   └── page.tsx                    # Home page
+├── components/
+│   ├── AsciiHandsCanvas.tsx        # Animated ASCII human hand & robotic arm
+│   ├── BackgroundEffects.tsx       # Subtle background grid
+│   ├── Footer.tsx                  # Colophon & one-click email copy
+│   └── Navbar.tsx                  # Sticky navigation bar with active indicators
+├── lib/
+│   ├── assetPath.ts                # Automatic dev / GitHub Pages basePath helper
+│   └── siteData.ts                 # Single typed source of truth for site content
+├── public/
+│   └── images/                     # Portfolio image assets
+├── next.config.js                  # Static export config (basePath: '/Portfolio')
+├── tailwind.config.ts              # Theme tokens & font family mapping
+└── package.json
+```
+
+---
+
+## Updating Content
+
+All projects, publications, talks, press features, podcasts, magazines, skills, experience, affiliations, certifications, education, and awards live in one typed file:
+
+- **`lib/siteData.ts`**
+
+Edit entries there and run `npm run build` (or push to `main` to trigger automatic GitHub Pages deployment).
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router, static export via `output: 'export'`)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Typography**: `Space Grotesk` (display), `Inter` (body), `JetBrains Mono` (telemetry/specs) via `next/font/google`
+- **Icons**: Lucide React
+- **Deployment**: GitHub Pages via GitHub Actions
+
+---
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
