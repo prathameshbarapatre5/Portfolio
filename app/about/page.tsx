@@ -56,11 +56,11 @@ export default function AboutPage() {
                 </div>
 
                 <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                    <div className="w-full max-w-sm aspect-[4/5] rule bg-[var(--card)] overflow-hidden">
+                    <div className="w-full max-w-md rule bg-[var(--card)] overflow-hidden">
                         <img
                             src={assetPath('/images/about-photo.jpeg')}
                             alt="Prathmesh Barapatre"
-                            className="w-full h-full object-cover"
+                            className="w-full h-auto block"
                         />
                     </div>
                 </div>
